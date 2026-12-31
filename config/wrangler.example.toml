@@ -1,0 +1,26 @@
+# Copy to the repository root as wrangler.toml before use.
+name = "byrpt-private-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+PUBLIC_HOST = "byrpt.example.com"
+DIRECT_HOST = "direct.byrpt.example.com"
+# Disabled by default for a fresh deployment. Explicitly enable in production.
+PROXY_ENABLED = "false"
+UPSTREAM_TRANSPORT = "gateway"
+
+[[vpc_networks]]
+binding = "EGRESS"
+network_id = "cf1:network"
+remote = true
+
+[[routes]]
+pattern = "byrpt.example.com"
+custom_domain = true
+
+[[routes]]
+pattern = "direct.byrpt.example.com"
+custom_domain = true

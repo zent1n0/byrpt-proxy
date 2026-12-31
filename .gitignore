@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+wrangler.local.*
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.log
+*.har
+*.zip
