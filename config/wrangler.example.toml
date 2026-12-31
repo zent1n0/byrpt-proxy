@@ -8,8 +8,6 @@ preview_urls = false
 [vars]
 PUBLIC_HOST = "byrpt.example.com"
 DIRECT_HOST = "direct.byrpt.example.com"
-# Disabled by default for a fresh deployment. Explicitly enable in production.
-PROXY_ENABLED = "false"
 UPSTREAM_TRANSPORT = "gateway"
 
 [[vpc_networks]]

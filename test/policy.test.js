@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mapRequest,rewriteURL,rewriteAbsoluteURLs,rewriteCookie,rewriteCSS,upstreamHeaders} from '../src/policy.js';
 import {createHandler} from '../src/index.js';
 const publicOrigin='https://direct.byrpt.example.com', mainOrigin='https://byrpt.example.com', upstream='https://byr.pt';
-const env={PUBLIC_HOST:'byrpt.example.com',DIRECT_HOST:'direct.byrpt.example.com',PROXY_ENABLED:'true',UPSTREAM_TRANSPORT:'worker'};
+const env={PUBLIC_HOST:'byrpt.example.com',DIRECT_HOST:'direct.byrpt.example.com',UPSTREAM_TRANSPORT:'worker'};
 const map=s=>mapRequest(new URL(publicOrigin+s));
 const rewrite=(s,force=false)=>rewriteURL(s,upstream+'/details.php?id=1',publicOrigin,force);
 
@@ -236,9 +236,8 @@ test('shared cookie Domain applies on both hosts and respects deletion and Host 
     ]);
   }
 });
-test('disabled staging and unexpected host cannot reach upstream',async()=>{
+test('unexpected host cannot reach upstream',async()=>{
   const handler=createHandler(()=>{throw Error('should not fetch');});
-  assert.equal((await handler(new Request(mainOrigin),{...env,PROXY_ENABLED:'false'})).status,503);
   assert.equal((await handler(new Request('https://worker.workers.dev/'),env)).status,421);
 });
 

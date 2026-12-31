@@ -11,7 +11,7 @@ cp config/wrangler.example.toml wrangler.toml
 
 在根目录的 `wrangler.toml` 中设置 Worker 名称及两个域名。将 `DIRECT_HOST` 设为 `direct.` 加上 `PUBLIC_HOST`，并同步修改两个 `routes.pattern`。维持 `custom_domain = true`、`workers_dev = false` 和 `preview_urls = false`。模板使用 `EGRESS` 绑定和 `cf1:network`，通过账户默认网络接入 Gateway。[Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) · [Cloudflare VPC Networks](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/)
 
-检查 Gateway 策略允许访问所需的上游，保持相关流量的 TLS 解密关闭，并确认日志策略适合含凭据或签名参数的流量。在自有环境确认域名与访问范围后，将 `PROXY_ENABLED` 从 `"false"` 改为 `"true"`。
+部署前确认域名与访问范围。检查 Gateway 策略允许访问所需的上游，保持相关流量的 TLS 解密关闭，并确认日志策略适合含凭据或签名参数的流量。
 
 ```sh
 npx wrangler deploy --dry-run

@@ -150,8 +150,6 @@ export function createHandler(workerFetch = fetch) {
     if (!main || !direct || direct !== 'direct.' + main || ![main,direct].includes(publicURL.host) || publicURL.protocol !== 'https:') {
       return new Response('Unknown proxy host', {status:421});
     }
-    // Explicit deployment switch; never forward while disabled.
-    if (env.PROXY_ENABLED !== 'true') return ossError('Proxy disabled',503);
     const origin = publicURL.origin;
     const defaultProxy = publicURL.host === main;
     const route = mapRequest(publicURL,defaultProxy);
